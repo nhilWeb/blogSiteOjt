@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Git and Version Control in a Team Environment - OJT Journey</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#1E40AF',
+                        accent: '#F59E0B'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 text-gray-900">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center">
+                    <a href="../index.html" class="text-2xl font-bold text-primary">OJT Journey</a>
+                </div>
+                <div class="hidden md:flex space-x-6">
+                    <a href="../index.html#home" class="text-gray-700 hover:text-primary transition duration-300">Home</a>
+                    <a href="../index.html#blog" class="text-gray-700 hover:text-primary transition duration-300">Blog Posts</a>
+                    <a href="../index.html#about" class="text-gray-700 hover:text-primary transition duration-300">About</a>
+                    <a href="../index.html#contact" class="text-gray-700 hover:text-primary transition duration-300">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Blog Post Content -->
+    <article class="max-w-4xl mx-auto px-4 py-12">
+        <!-- Back Button -->
+        <div class="mb-8">
+            <a href="../index.html#blog" class="inline-flex items-center text-primary hover:text-secondary font-semibold">
+                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                </svg>
+                Back to Blog
+            </a>
+        </div>
+
+        <!-- Post Header -->
+        <header class="mb-12">
+            <div class="flex items-center gap-4 mb-6">
+                <span class="px-3 py-1 text-sm font-semibold rounded-full bg-blue-100 text-blue-800">Tools & Technology</span>
+                <span class="text-gray-500">7 min read</span>
+            </div>
+            
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+                Learning Git and Version Control in a Team Environment
+            </h1>
+            
+            <div class="flex items-center justify-between text-gray-500 border-b border-gray-200 pb-6">
+                <div>
+                    <p class="text-lg">Published on January 22, 2025</p>
+                </div>
+                <div class="flex gap-2">
+                    <span class="px-2 py-1 text-sm bg-gray-100 text-gray-600 rounded">#git</span>
+                    <span class="px-2 py-1 text-sm bg-gray-100 text-gray-600 rounded">#version-control</span>
+                    <span class="px-2 py-1 text-sm bg-gray-100 text-gray-600 rounded">#collaboration</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Post Content -->
+        <div class="prose prose-lg max-w-none">
+            <p class="text-xl text-gray-600 mb-8 font-medium">
+                Coming from a background of solo programming projects, working with Git in a professional team environment was a completely different experience. Here's what I learned about collaborative version control.
+            </p>
+
+            <h2 class="text-2xl font-bold text-gray-900 mt-12 mb-6">From Solo to Team: A Different Perspective</h2>
+            <p class="mb-6">
+                In school, my Git usage was pretty basic - mostly just committing changes to track my progress and occasionally reverting when I messed something up. Working with a team of 8 developers introduced me to Git workflows I never knew existed.
+            </p>
+
+            <div class="bg-gray-100 rounded-lg p-6 mb-6">
+                <h4 class="font-semibold mb-3">What I Knew Before:</h4>
+                <ul class="list-disc pl-6">
+                    <li>Basic commands: add, commit, push, pull</li>
+                    <li>Working on the main branch</li>
+                    <li>Simple commit messages</li>
+                </ul>
+            </div>
+
+            <div class="bg-blue-50 rounded-lg p-6 mb-6">
+                <h4 class="font-semibold mb-3 text-blue-800">What I Learned:</h4>
+                <ul class="list-disc pl-6 text-blue-700">
+                    <li>Git Flow and feature branching</li>
+                    <li>Merge requests and code reviews</li>
+                    <li>Handling merge conflicts</li>
+                    <li>Writing meaningful commit messages</li>
+                    <li>Rebasing and squashing commits</li>
+                </ul>
+            </div>
+
+            <h2 class="text-2xl font-bold text-gray-900 mt-12 mb-6">Understanding Git Flow</h2>
+            <p class="mb-6">
+                The team follows a modified Git Flow strategy that ensures clean, stable code in production. Here's how it works:
+            </p>
+
+            <div class="bg-green-50 border-l-4 border-green-400 p-6 mb-6">
+                <h4 class="font-semibold text-green-800 mb-3">Branch Structure:</h4>
+                <ul class="list-disc pl-6 text-green-700">
+                    <li><strong>main:</strong> Production-ready code</li>
+                    <li><strong>develop:</strong> Integration branch for features</li>
+                    <li><strong>feature/*:</strong> Individual feature development</li>
+                    <li><strong>hotfix/*:</strong> Emergency fixes for production</li>
+                    <li><strong>release/*:</strong> Preparing releases</li>
+                </ul>
+            </div>
+
+            <h3 class="text-xl font-semibold text-gray-900 mt-8 mb-4">My Typical Workflow:</h3>
+            
+            <div class="code-block mb-6">
+                <pre><code># 1. Start with latest develop branch
+git checkout develop
+git pull origin develop
+
+# 2. Create feature branch
+git checkout -b feature/user-profile-update
+
+# 3. Work on the feature, making focused commits
+git add .
+git commit -m "feat: Add user profile edit form"
+
+# 4. Push feature branch
+git push origin feature/user-profile-update
+
+# 5. Create merge request through GitLab</code></pre>
+            </div>
+
+            <h2 class="text-2xl font-bold text-gray-900 mt-12 mb-6">The Art of Commit Messages</h2>
+            <p class="mb-6">
+                One of the biggest changes was learning to write proper commit messages. The team follows the Conventional Commits specification, which makes the commit history much more readable and useful.
+            </p>
+
+            <div class="bg-yellow-50 border-l-4 border-yellow-400 p-6 mb-6">
+                <h4 class="font-semibold text-yellow-800 mb-3">Commit Message Format:</h4>
+                <p class="text-yellow-700 mb-2"><code>type(scope): description</code></p>
+                <ul class="list-disc pl-6 text-yellow-700">
+                    <li><strong>feat:</strong> New features</li>
+                    <li><strong>fix:</strong> Bug fixes</li>
+                    <li><strong>docs:</strong> Documentation changes</li>
+                    <li><strong>style:</strong> Code formatting</li>
+                    <li><strong>refactor:</strong> Code refactoring</li>
+                    <li><strong>test:</strong> Adding tests</li>
+                </ul>
+            </div>
+
+            <h3 class="text-xl font-semibold text-gray-900 mt-8 mb-4">Before and After Examples:</h3>
+            
+            <div class="grid md:grid-cols-2 gap-6 mb-6">
+                <div class="bg-red-50 p-4 rounded-lg">
+                    <h4 class="font-semibold text-red-800 mb-2">❌ Before (My old style)</h4>
+                    <div class="code-block">
+                        <pre><code>git commit -m "fixed bug"
+git commit -m "updated css"
+git commit -m "added new stuff"</code></pre>
+                    </div>
+                </div>
+                <div class="bg-green-50 p-4 rounded-lg">
+                    <h4 class="font-semibold text-green-800 mb-2">✅ After (Professional style)</h4>
+                    <div class="code-block">
+                        <pre><code>git commit -m "fix(auth): resolve login redirect issue"
+git commit -m "style(dashboard): improve mobile responsiveness"
+git commit -m "feat(user): add profile picture upload"</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="text-2xl font-bold text-gray-900 mt-12 mb-6">My First Merge Conflict</h2>
+            <p class="mb-6">
+                About two weeks in, I encountered my first merge conflict. It was terrifying at first, but my mentor walked me through it, and I learned it's just a normal part of collaborative development.
+            </p>
+
+            <div class="bg-red-50 border-l-4 border-red-400 p-6 mb-6">
+                <h4 class="font-semibold text-red-800 mb-2">The Situation:</h4>
+                <p class="text-red-700">
+                    Two developers (including me) had modified the same component. When I tried to merge my feature branch, Git couldn't automatically resolve the differences.
+                </p>
+            </div>
+
+            <h3 class="text-xl font-semibold text-gray-900 mt-8 mb-4">How I Resolved It:</h3>
+            
+            <div class="code-block mb-6">
+                <pre><code># 1. Update my feature branch with latest develop
+git checkout feature/my-feature
+git merge develop
+
+# 2. Git shows conflict markers in the file
+&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+my changes
+=======
+other developer's changes
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; develop
+
+# 3. Manually resolve conflicts
+# 4. Test the resolved code
+# 5. Commit the merge
+git add .
+git commit -m "resolve: merge conflict in user component"</code></pre>
+            </div>
+
+            <h2 class="text-2xl font-bold text-gray-900 mt-12 mb-6">Code Reviews: A Learning Goldmine</h2>
+            <p class="mb-6">
+                Every merge request goes through a code review process. Initially, I was nervous about having my code scrutinized, but it became one of my favorite learning experiences.
+            </p>
+
+            <h3 class="text-xl font-semibold text-gray-900 mt-8 mb-4">What I Learned from Reviews:</h3>
+            <ul class="list-disc pl-6 mb-6">
+                <li><strong>Code Style:</strong> Consistent formatting and naming conventions</li>
+                <li><strong>Best Practices:</strong> More efficient ways to solve problems</li>
+                <li><strong>Performance:</strong> Optimizations I hadn't considered</li>
+                <li><strong>Security:</strong> Potential vulnerabilities in my code</li>
+                <li><strong>Testing:</strong> Edge cases I missed</li>
+            </ul>
+
+            <div class="bg-blue-50 border-l-4 border-blue-400 p-6 mb-6">
+                <h4 class="font-semibold text-blue-800 mb-2">💡 Pro Tip</h4>
+                <p class="text-blue-700">
+                    Don't take code review feedback personally. The goal is to improve the code and help you grow as a developer. Every "change requested" is a learning opportunity.
+                </p>
+            </div>
+
+            <h2 class="text-2xl font-bold text-gray-900 mt-12 mb-6">Advanced Git Techniques I Picked Up</h2>
+            
+            <h3 class="text-xl font-semibold text-gray-900 mt-8 mb-4">Interactive Rebase</h3>
+            <p class="mb-6">
+                When I had multiple small commits for the same feature, I learned to squash them into a single, clean commit:
+            </p>
+            
+            <div class="code-block mb-6">
+                <pre><code># Squash last 3 commits
+git rebase -i HEAD~3
+
+# In the editor:
+pick abc1234 feat: add user form
+squash def5678 fix: form validation
+squash ghi9012 style: improve form layout
+
+# Result: One clean commit</code></pre>
+            </div>
+
+            <h3 class="text-xl font-semibold text-gray-900 mt-8 mb-4">Cherry-picking</h3>
+            <p class="mb-6">
+                Sometimes we needed to apply specific commits to different branches:
+            </p>
+            
+            <div class="code-block mb-6">
+                <pre><code># Apply specific commit to current branch
+git cherry-pick abc1234</code></pre>
+            </div>
+
+            <h2 class="text-2xl font-bold text-gray-900 mt-12 mb-6">Tools That Made My Life Easier</h2>
+            
+            <div class="grid md:grid-cols-2 gap-6 mb-6">
+                <div class="bg-gray-100 p-6 rounded-lg">
+                    <h4 class="font-semibold mb-3">VS Code Extensions</h4>
+                    <ul class="list-disc pl-6">
+                        <li>GitLens - Enhanced Git information</li>
+                        <li>Git Graph - Visual commit history</li>
+                        <li>Git History - File history browser</li>
+                    </ul>
+                </div>
+                <div class="bg-gray-100 p-6 rounded-lg">
+                    <h4 class="font-semibold mb-3">Command Line Tools</h4>
+                    <ul class="list-disc pl-6">
+                        <li>tig - Text-mode interface for Git</li>
+                        <li>git aliases - Custom shortcuts</li>
+                        <li>oh-my-zsh Git plugin</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h2 class="text-2xl font-bold text-gray-900 mt-12 mb-6">Mistakes I Made (And Learned From)</h2>
+            
+            <div class="bg-yellow-50 border-l-4 border-yellow-400 p-6 mb-6">
+                <h4 class="font-semibold text-yellow-800 mb-3">Common Mistakes:</h4>
+                <ul class="list-disc pl-6 text-yellow-700">
+                    <li>Committing directly to develop (oops!)</li>
+                    <li>Force pushing to shared branches</li>
+                    <li>Forgetting to pull before starting new work</li>
+                    <li>Making commits too large and unfocused</li>
+                    <li>Not testing before pushing</li>
+                </ul>
+            </div>
+
+            <h2 class="text-2xl font-bold text-gray-900 mt-12 mb-6">Key Takeaways</h2>
+            <p class="mb-6">
+                Learning professional Git workflows transformed how I think about code collaboration:
+            </p>
+            
+            <div class="bg-green-50 border-l-4 border-green-400 p-6 mb-6">
+                <h4 class="font-semibold text-green-800 mb-3">What I Learned:</h4>
+                <ul class="list-disc pl-6 text-green-700">
+                    <li>Git is not just about version control - it's about team communication</li>
+                    <li>Good commit messages are documentation for future developers</li>
+                    <li>Code reviews improve both code quality and team knowledge</li>
+                    <li>Merge conflicts are normal and manageable</li>
+                    <li>Clean Git history makes debugging and releases easier</li>
+                </ul>
+            </div>
+
+            <p class="text-lg font-medium text-gray-700 mt-12">
+                From someone who used to commit everything to main, I now appreciate the elegance of a well-structured Git workflow. It's not just about the code - it's about building software as a team.
+            </p>
+        </div>
+
+        <!-- Navigation to other posts -->
+        <div class="border-t border-gray-200 pt-12 mt-12">
+            <div class="grid md:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Previous Post</h3>
+                    <a href="first-week.html" class="text-primary hover:text-secondary font-semibold">
+                        ← First Week of OJT: Setting Up My Development Environment
+                    </a>
+                </div>
+                <div class="text-right">
+                    <h3 class="text-lg font-semibold mb-4">Next Post</h3>
+                    <a href="first-code-review.html" class="text-primary hover:text-secondary font-semibold">
+                        My First Code Review: Lessons Learned →
+                    </a>
+                </div>
+            </div>
+        </div>
+    </article>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 mt-16">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <p>&copy; 2025 OJT Journey Blog. All rights reserved.</p>
+            <p class="text-gray-400 mt-2">Documenting my Computer Science OJT Experience</p>
+        </div>
+    </footer>
+
+    <script src="../assets/js/main.js"></script>
+</body>
+</html>

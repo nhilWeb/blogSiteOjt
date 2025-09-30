@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me - OJT Journey</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#1E40AF',
+                        accent: '#F59E0B'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 text-gray-900">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold text-primary">OJT Journey</a>
+                </div>
+                <div class="hidden md:flex space-x-6">
+                    <a href="index.html#home" class="text-gray-700 hover:text-primary transition duration-300">Home</a>
+                    <a href="index.html#blog" class="text-gray-700 hover:text-primary transition duration-300">Blog Posts</a>
+                    <a href="#about" class="text-primary font-semibold">About</a>
+                    <a href="index.html#contact" class="text-gray-700 hover:text-primary transition duration-300">Contact</a>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-700 hover:text-primary">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-r from-primary to-secondary text-white py-20">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <div class="bg-white rounded-full w-32 h-32 mx-auto mb-8 flex items-center justify-center shadow-lg">
+                <svg class="w-16 h-16 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path>
+                </svg>
+            </div>
+            <h1 class="text-4xl md:text-5xl font-bold mb-6">About Me</h1>
+            <p class="text-xl max-w-2xl mx-auto">Computer Science student documenting my On-the-Job Training journey in the tech industry</p>
+        </div>
+    </section>
+
+    <!-- About Content -->
+    <section class="py-16">
+        <div class="max-w-4xl mx-auto px-4">
+            <!-- Introduction -->
+            <div class="prose prose-lg max-w-none mb-16">
+                <h2 class="text-3xl font-bold text-gray-900 mb-8">Hello, I'm a CS Student on My OJT Journey!</h2>
+                <p class="text-lg text-gray-600 mb-6">
+                    Welcome to my blog! I'm currently a Computer Science student undergoing my On-the-Job Training (OJT) at a dynamic tech company. This blog serves as a digital diary of my experiences, challenges, learnings, and growth during this crucial phase of my academic and professional journey.
+                </p>
+                <p class="text-lg text-gray-600 mb-6">
+                    When I started my OJT, I was nervous, excited, and completely unsure of what to expect. The transition from academic programming assignments to real-world software development was both challenging and enlightening. Through this blog, I hope to share insights that might help other students preparing for their own OJT experience.
+                </p>
+            </div>
+
+            <!-- Personal Info -->
+            <div class="grid md:grid-cols-2 gap-12 mb-16">
+                <div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-6">Academic Background</h3>
+                    <div class="space-y-4">
+                        <div class="bg-white p-6 rounded-lg shadow-md">
+                            <h4 class="font-semibold text-primary mb-2">Current Studies</h4>
+                            <p class="text-gray-600">Bachelor of Science in Computer Science</p>
+                            <p class="text-sm text-gray-500">Expected Graduation: 2025</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-md">
+                            <h4 class="font-semibold text-primary mb-2">Key Subjects</h4>
+                            <ul class="text-gray-600 text-sm space-y-1">
+                                <li>• Data Structures & Algorithms</li>
+                                <li>• Software Engineering</li>
+                                <li>• Database Systems</li>
+                                <li>• Web Development</li>
+                                <li>• Mobile App Development</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-6">OJT Details</h3>
+                    <div class="space-y-4">
+                        <div class="bg-white p-6 rounded-lg shadow-md">
+                            <h4 class="font-semibold text-primary mb-2">Company</h4>
+                            <p class="text-gray-600">Mid-size Software Development Company</p>
+                            <p class="text-sm text-gray-500">Specializing in Web Applications</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-md">
+                            <h4 class="font-semibold text-primary mb-2">Duration</h4>
+                            <p class="text-gray-600">6 months (January - June 2025)</p>
+                            <p class="text-sm text-gray-500">Required for graduation</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-md">
+                            <h4 class="font-semibold text-primary mb-2">Role</h4>
+                            <p class="text-gray-600">Junior Frontend Developer Intern</p>
+                            <p class="text-sm text-gray-500">Working with React.js and TypeScript</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skills & Technologies -->
+            <div class="mb-16">
+                <h3 class="text-2xl font-bold text-gray-900 mb-8 text-center">Skills & Technologies I'm Learning</h3>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="text-center">
+                        <div class="bg-blue-100 rounded-full w-20 h-20 mx-auto mb-4 flex items-center justify-center">
+                            <svg class="w-10 h-10 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                            </svg>
+                        </div>
+                        <h4 class="font-semibold mb-3">Frontend Development</h4>
+                        <div class="text-sm text-gray-600 space-y-1">
+                            <p>• React.js & TypeScript</p>
+                            <p>• HTML5 & CSS3</p>
+                            <p>• Tailwind CSS</p>
+                            <p>• JavaScript ES6+</p>
+                            <p>• Responsive Design</p>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="bg-green-100 rounded-full w-20 h-20 mx-auto mb-4 flex items-center justify-center">
+                            <svg class="w-10 h-10 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"></path>
+                            </svg>
+                        </div>
+                        <h4 class="font-semibold mb-3">Backend & Database</h4>
+                        <div class="text-sm text-gray-600 space-y-1">
+                            <p>• Node.js & Express</p>
+                            <p>• PostgreSQL</p>
+                            <p>• REST APIs</p>
+                            <p>• Basic SQL</p>
+                            <p>• Database Design</p>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="bg-purple-100 rounded-full w-20 h-20 mx-auto mb-4 flex items-center justify-center">
+                            <svg class="w-10 h-10 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                            </svg>
+                        </div>
+                        <h4 class="font-semibold mb-3">Tools & Workflow</h4>
+                        <div class="text-sm text-gray-600 space-y-1">
+                            <p>• Git & Version Control</p>
+                            <p>• VS Code & Extensions</p>
+                            <p>• Docker Basics</p>
+                            <p>• Agile Methodology</p>
+                            <p>• Code Reviews</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Learning Goals -->
+            <div class="mb-16">
+                <h3 class="text-2xl font-bold text-gray-900 mb-8">My Learning Goals</h3>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-lg">
+                        <h4 class="font-semibold text-blue-900 mb-4">Technical Skills</h4>
+                        <ul class="text-blue-700 space-y-2">
+                            <li class="flex items-center">
+                                <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                                Master React.js and modern JavaScript
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                                Learn backend development with Node.js
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                                Understand database design and optimization
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                                Write clean, maintainable code
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-green-50 to-green-100 p-6 rounded-lg">
+                        <h4 class="font-semibold text-green-900 mb-4">Professional Skills</h4>
+                        <ul class="text-green-700 space-y-2">
+                            <li class="flex items-center">
+                                <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                                Effective team collaboration
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                                Agile development practices
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                                Problem-solving in real projects
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                                Professional communication
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Blog Purpose -->
+            <div class="bg-yellow-50 border-l-4 border-yellow-400 p-8 mb-16">
+                <h3 class="text-2xl font-bold text-gray-900 mb-4">Why This Blog?</h3>
+                <p class="text-gray-700 mb-4">
+                    I started this blog for several reasons:
+                </p>
+                <ul class="list-disc pl-6 text-gray-700 space-y-2">
+                    <li><strong>Document My Journey:</strong> Keep track of my learning progress and milestones</li>
+                    <li><strong>Share Experiences:</strong> Help other CS students prepare for their OJT</li>
+                    <li><strong>Reflect on Learning:</strong> Writing helps me process and retain what I learn</li>
+                    <li><strong>Build a Portfolio:</strong> Showcase my growth and understanding</li>
+                    <li><strong>Connect with Others:</strong> Find and connect with fellow students and professionals</li>
+                </ul>
+            </div>
+
+            <!-- Interests & Hobbies -->
+            <div class="mb-16">
+                <h3 class="text-2xl font-bold text-gray-900 mb-8">Beyond Coding</h3>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="text-center">
+                        <div class="bg-red-100 rounded-full w-16 h-16 mx-auto mb-4 flex items-center justify-center">
+                            <svg class="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C20.832 18.477 19.246 18 17.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                            </svg>
+                        </div>
+                        <h4 class="font-semibold mb-2">Reading</h4>
+                        <p class="text-gray-600 text-sm">Tech blogs, programming books, and science fiction novels</p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="bg-green-100 rounded-full w-16 h-16 mx-auto mb-4 flex items-center justify-center">
+                            <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h1m4 0h1m-6 4h.01M15 14h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <h4 class="font-semibold mb-2">Gaming</h4>
+                        <p class="text-gray-600 text-sm">Strategy games and puzzle games that challenge problem-solving</p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="bg-blue-100 rounded-full w-16 h-16 mx-auto mb-4 flex items-center justify-center">
+                            <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                            </svg>
+                        </div>
+                        <h4 class="font-semibold mb-2">Learning</h4>
+                        <p class="text-gray-600 text-sm">Online courses, tutorials, and exploring new technologies</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Future Plans -->
+            <div class="mb-16">
+                <h3 class="text-2xl font-bold text-gray-900 mb-8">Future Plans</h3>
+                <div class="bg-gradient-to-r from-purple-50 to-blue-50 p-8 rounded-lg">
+                    <p class="text-gray-700 mb-6">
+                        After completing my OJT and graduating, I plan to:
+                    </p>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-semibold text-purple-800 mb-3">Short-term Goals</h4>
+                            <ul class="text-purple-700 space-y-2">
+                                <li>• Complete my Computer Science degree</li>
+                                <li>• Build a strong portfolio of projects</li>
+                                <li>• Contribute to open-source projects</li>
+                                <li>• Land a full-time developer position</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-blue-800 mb-3">Long-term Vision</h4>
+                            <ul class="text-blue-700 space-y-2">
+                                <li>• Become a senior full-stack developer</li>
+                                <li>• Lead development teams</li>
+                                <li>• Start my own tech company</li>
+                                <li>• Mentor other students in their journey</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact -->
+            <div class="text-center">
+                <h3 class="text-2xl font-bold text-gray-900 mb-6">Let's Connect!</h3>
+                <p class="text-gray-600 mb-8">
+                    I'm always excited to connect with fellow students, developers, and anyone interested in the tech industry. Feel free to reach out!
+                </p>
+                <div class="flex justify-center space-x-4">
+                    <a href="mailto:your.email@example.com" class="bg-primary hover:bg-secondary text-white px-6 py-3 rounded-lg font-semibold transition duration-300">
+                        Send Email
+                    </a>
+                    <a href="https://linkedin.com/in/yourprofile" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold transition duration-300">
+                        LinkedIn
+                    </a>
+                    <a href="https://github.com/yourusername" class="bg-gray-800 hover:bg-gray-900 text-white px-6 py-3 rounded-lg font-semibold transition duration-300">
+                        GitHub
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <p>&copy; 2025 OJT Journey Blog. All rights reserved.</p>
+            <p class="text-gray-400 mt-2">Documenting my Computer Science OJT Experience</p>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

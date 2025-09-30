@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My First Code Review: Lessons Learned - OJT Journey</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#1E40AF',
+                        accent: '#F59E0B'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 text-gray-900">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center">
+                    <a href="../index.html" class="text-2xl font-bold text-primary">OJT Journey</a>
+                </div>
+                <div class="hidden md:flex space-x-6">
+                    <a href="../index.html#home" class="text-gray-700 hover:text-primary transition duration-300">Home</a>
+                    <a href="../index.html#blog" class="text-gray-700 hover:text-primary transition duration-300">Blog Posts</a>
+                    <a href="../index.html#about" class="text-gray-700 hover:text-primary transition duration-300">About</a>
+                    <a href="../index.html#contact" class="text-gray-700 hover:text-primary transition duration-300">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Blog Post Content -->
+    <article class="max-w-4xl mx-auto px-4 py-12">
+        <!-- Back Button -->
+        <div class="mb-8">
+            <a href="../index.html#blog" class="inline-flex items-center text-primary hover:text-secondary font-semibold">
+                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                </svg>
+                Back to Blog
+            </a>
+        </div>
+
+        <!-- Post Header -->
+        <header class="mb-12">
+            <div class="flex items-center gap-4 mb-6">
+                <span class="px-3 py-1 text-sm font-semibold rounded-full bg-purple-100 text-purple-800">Professional Growth</span>
+                <span class="text-gray-500">6 min read</span>
+            </div>
+            
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+                My First Code Review: Lessons Learned
+            </h1>
+            
+            <div class="flex items-center justify-between text-gray-500 border-b border-gray-200 pb-6">
+                <div>
+                    <p class="text-lg">Published on January 29, 2025</p>
+                </div>
+                <div class="flex gap-2">
+                    <span class="px-2 py-1 text-sm bg-gray-100 text-gray-600 rounded">#code-review</span>
+                    <span class="px-2 py-1 text-sm bg-gray-100 text-gray-600 rounded">#feedback</span>
+                    <span class="px-2 py-1 text-sm bg-gray-100 text-gray-600 rounded">#learning</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Post Content -->
+        <div class="prose prose-lg max-w-none">
+            <p class="text-xl text-gray-600 mb-8 font-medium">
+                Nothing prepared me for the anxiety of submitting my first real code for review. Here's how it went, what I learned, and why code reviews became one of my favorite parts of the development process.
+            </p>
+
+            <h2 class="text-2xl font-bold text-gray-900 mt-12 mb-6">The Setup: My First Real Feature</h2>
+            <p class="mb-6">
+                After two weeks of bug fixes and minor updates, I was finally assigned my first feature: implementing a user notification system for the company's dashboard. It seemed straightforward - display notifications, mark them as read, and allow users to clear them.
+            </p>
+
+            <div class="bg-blue-50 border-l-4 border-blue-400 p-6 mb-6">
+                <h4 class="font-semibold text-blue-800 mb-2">The Requirements:</h4>
+                <ul class="list-disc pl-6 text-blue-700">
+                    <li>Fetch notifications from the API</li>
+                    <li>Display them in a dropdown component</li>
+                    <li>Allow marking notifications as read</li>
+                    <li>Show unread count in the header</li>
+                    <li>Make it responsive across devices</li>
+                </ul>
+            </div>
+
+            <h2 class="text-2xl font-bold text-gray-900 mt-12 mb-6">Building with Confidence (Or So I Thought)</h2>
+            <p class="mb-6">
+                I spent three days working on this feature. I was proud of my solution - it worked perfectly in my testing, the UI looked clean, and I even added some nice hover effects. I pushed my code and created a merge request with a detailed description.
+            </p>
+
+            <div class="code-block mb-6">
+                <pre><code>// My initial component structure
+function NotificationDropdown() {
+  const [notifications, setNotifications] = useState([]);
+  const [isOpen, setIsOpen] = useState(false);
+  
+  useEffect(() => {
+    fetchNotifications().then(data => {
+      setNotifications(data);
+    });
+  }, []);
+  
+  const markAsRead = (id) => {
+    // My original implementation
+    const updated = notifications.map(notif => 
+      notif.id === id ? {...notif, read: true} : notif
+    );
+    setNotifications(updated);
+  };
+  
+  return (
+    // Component JSX...
+  );
+}</code></pre>
+            </div>
+
+            <h2 class="text-2xl font-bold text-gray-900 mt-12 mb-6">The Review: A Reality Check</h2>
+            <p class="mb-6">
+                Within a few hours, my senior developer mentor, Sarah, had reviewed my code. My heart sank as I saw "Changes Requested" with 12 comments. I thought I had completely failed, but her feedback was incredibly constructive.
+            </p>
+
+            <h3 class="text-xl font-semibold text-gray-900 mt-8 mb-4">Major Issues Identified:</h3>
+
+            <div class="bg-red-50 border-l-4 border-red-400 p-6 mb-6">
+                <h4 class="font-semibold text-red-800 mb-3">🚨 Critical Issues:</h4>
+                <ul class="list-disc pl-6 text-red-700">
+                    <li><strong>No Error Handling:</strong> What happens if the API call fails?</li>
+                    <li><strong>Memory Leaks:</strong> Missing cleanup in useEffect</li>
+                    <li><strong>State Management:</strong> Not syncing with the server when marking as read</li>
+                    <li><strong>Performance:</strong> Re-fetching all notifications unnecessarily</li>
+                </ul>
+            </div>
+
+            <div class="bg-yellow-50 border-l-4 border-yellow-400 p-6 mb-6">
+                <h4 class="font-semibold text-yellow-800 mb-3">⚠️ Improvement Areas:</h4>
+                <ul class="list-disc pl-6 text-yellow-700">
+                    <li><strong>Code Organization:</strong> Component was doing too much</li>
+                    <li><strong>Accessibility:</strong> Missing ARIA labels and keyboard navigation</li>
+                    <li><strong>Testing:</strong> No unit tests for the component</li>
+                    <li><strong>Loading States:</strong> No feedback while fetching data</li>
+                </ul>
+            </div>
+
+            <h2 class="text-2xl font-bold text-gray-900 mt-12 mb-6">Sarah's Detailed Feedback</h2>
+            <p class="mb-6">
+                What impressed me most was how Sarah explained not just <em>what</em> was wrong, but <em>why</em> it mattered and <em>how</em> to fix it. Here are some key examples:
+            </p>
+
+            <h3 class="text-xl font-semibold text-gray-900 mt-8 mb-4">1. Error Handling</h3>
+            <div class="bg-gray-100 p-4 rounded-lg mb-4">
+                <p class="font-semibold text-red-600 mb-2">Sarah's Comment:</p>
+                <p class="italic">"What happens if the API call fails? Users should see meaningful feedback, not a broken component."</p>
+            </div>
+
+            <div class="code-block mb-6">
+                <pre><code>// Her suggested improvement
+const [notifications, setNotifications] = useState([]);
+const [loading, setLoading] = useState(true);
+const [error, setError] = useState(null);
+
+useEffect(() => {
+  let mounted = true;
+  
+  const loadNotifications = async () => {
+    try {
+      setLoading(true);
+      const data = await fetchNotifications();
+      if (mounted) {
+        setNotifications(data);
+        setError(null);
+      }
+    } catch (err) {
+      if (mounted) {
+        setError('Failed to load notifications');
+      }
+    } finally {
+      if (mounted) {
+        setLoading(false);
+      }
+    }
+  };
+  
+  loadNotifications();
+  
+  return () => {
+    mounted = false; // Cleanup to prevent memory leaks
+  };
+}, []);</code></pre>
+            </div>
+
+            <h3 class="text-xl font-semibold text-gray-900 mt-8 mb-4">2. State Synchronization</h3>
+            <div class="bg-gray-100 p-4 rounded-lg mb-4">
+                <p class="font-semibold text-red-600 mb-2">Sarah's Comment:</p>
+                <p class="italic">"You're only updating local state when marking as read. The server doesn't know about this change, so it'll revert when the page refreshes."</p>
+            </div>
+
+            <div class="code-block mb-6">
+                <pre><code>// Improved version with server sync
+const markAsRead = async (id) => {
+  try {
+    // Update server first
+    await markNotificationAsRead(id);
+    
+    // Then update local state
+    setNotifications(prev => 
+      prev.map(notif => 
+        notif.id === id ? {...notif, read: true} : notif
+      )
+    );
+  } catch (error) {
+    // Show error to user
+    setError('Failed to mark notification as read');
+  }
+};</code></pre>
+            </div>
+
+            <h3 class="text-xl font-semibold text-gray-900 mt-8 mb-4">3. Accessibility Concerns</h3>
+            <div class="bg-gray-100 p-4 rounded-lg mb-4">
+                <p class="font-semibold text-red-600 mb-2">Sarah's Comment:</p>
+                <p class="italic">"This dropdown isn't accessible to keyboard users or screen readers. Let's make it inclusive for everyone."</p>
+            </div>
+
+            <p class="mb-6">She showed me how to add proper ARIA attributes and keyboard navigation:</p>
+
+            <div class="code-block mb-6">
+                <pre><code>&lt;div className="relative"&gt;
+  &lt;button
+    onClick={() =&gt; setIsOpen(!isOpen)}
+    onKeyDown={handleKeyDown}
+    aria-expanded={isOpen}
+    aria-haspopup="true"
+    aria-label={`Notifications (${unreadCount} unread)`}
+    className="notification-trigger"
+  &gt;
+    &lt;BellIcon /&gt;
+    {unreadCount &gt; 0 && (
+      &lt;span className="badge" aria-hidden="true"&gt;
+        {unreadCount}
+      &lt;/span&gt;
+    )}
+  &lt;/button&gt;
+  
+  {isOpen && (
+    &lt;div
+      role="menu"
+      aria-label="Notification list"
+      className="dropdown-menu"
+    &gt;
+      {/* Notification items */}
+    &lt;/div&gt;
+  )}
+&lt;/div&gt;</code></pre>
+            </div>
+
+            <h2 class="text-2xl font-bold text-gray-900 mt-12 mb-6">The Emotional Rollercoaster</h2>
+            <p class="mb-6">
+                I won't lie - seeing all that feedback initially felt overwhelming. My first thought was "I'm not cut out for this." But as I read through each comment, I realized something important:
+            </p>
+
+            <div class="bg-green-50 border-l-4 border-green-400 p-6 mb-6">
+                <h4 class="font-semibold text-green-800 mb-2">💡 Mindset Shift:</h4>
+                <p class="text-green-700">
+                    The feedback wasn't criticism of me as a person - it was guidance to help me write better code. Sarah had invested time in helping me grow, and that's actually a compliment.
+                </p>
+            </div>
+
+            <h2 class="text-2xl font-bold text-gray-900 mt-12 mb-6">Implementing the Changes</h2>
+            <p class="mb-6">
+                I spent the next day implementing each suggestion. Instead of feeling defeated, I was excited to learn these new patterns. Each change made the code more robust and professional.
+            </p>
+
+            <h3 class="text-xl font-semibold text-gray-900 mt-8 mb-4">Key Improvements Made:</h3>
+            <ul class="list-disc pl-6 mb-6">
+                <li><strong>Error Boundaries:</strong> Added try-catch blocks and user-friendly error messages</li>
+                <li><strong>Loading States:</strong> Proper loading indicators and skeleton screens</li>
+                <li><strong>Custom Hook:</strong> Extracted notification logic into useNotifications hook</li>
+                <li><strong>Accessibility:</strong> Full keyboard navigation and screen reader support</li>
+                <li><strong>Testing:</strong> Added unit tests for all major functionality</li>
+                <li><strong>Performance:</strong> Implemented debouncing and memoization</li>
+            </ul>
+
+            <h2 class="text-2xl font-bold text-gray-900 mt-12 mb-6">The Second Review: Much Better!</h2>
+            <p class="mb-6">
+                When I submitted the updated code, Sarah's response was much more positive. She had only two minor suggestions about code formatting and one question about a specific implementation choice.
+            </p>
+
+            <div class="bg-green-50 border-l-4 border-green-400 p-6 mb-6">
+                <h4 class="font-semibold text-green-800 mb-2">Sarah's Final Comment:</h4>
+                <p class="text-green-700 italic">
+                    "Great improvements! Your error handling is solid now, and I love how you extracted the logic into a custom hook. The accessibility additions are excellent. This is ready to merge. Great job on taking feedback constructively!"
+                </p>
+            </div>
+
+            <h2 class="text-2xl font-bold text-gray-900 mt-12 mb-6">What I Learned About Code Reviews</h2>
+
+            <h3 class="text-xl font-semibold text-gray-900 mt-8 mb-4">They're Not Personal Attacks</h3>
+            <p class="mb-6">
+                Code reviews are about the code, not about you. The goal is to ship better software and help everyone on the team learn and grow.
+            </p>
+
+            <h3 class="text-xl font-semibold text-gray-900 mt-8 mb-4">They Prevent Real Problems</h3>
+            <p class="mb-6">
+                Every issue Sarah found could have caused real problems in production - crashes, poor user experience, or security vulnerabilities. The review process caught these before they reached users.
+            </p>
+
+            <h3 class="text-xl font-semibold text-gray-900 mt-8 mb-4">They're Learning Opportunities</h3>
+            <p class="mb-6">
+                I learned more from that one code review than from weeks of tutorials. Seeing how experienced developers think about edge cases, performance, and maintainability was invaluable.
+            </p>
+
+            <h3 class="text-xl font-semibold text-gray-900 mt-8 mb-4">They Improve the Whole Team</h3>
+            <p class="mb-6">
+                Later, I saw other team members referencing patterns and suggestions from my code review in their own work. Knowledge sharing benefits everyone.
+            </p>
+
+            <h2 class="text-2xl font-bold text-gray-900 mt-12 mb-6">Tips for Your First Code Review</h2>
+
+            <div class="bg-blue-50 border-l-4 border-blue-400 p-6 mb-6">
+                <h4 class="font-semibold text-blue-800 mb-3">Before Submitting:</h4>
+                <ul class="list-disc pl-6 text-blue-700">
+                    <li>Review your own code first - catch obvious issues</li>
+                    <li>Write a clear description of what the code does</li>
+                    <li>Test thoroughly, including edge cases</li>
+                    <li>Add comments for complex logic</li>
+                    <li>Check that tests pass and coverage is good</li>
+                </ul>
+            </div>
+
+            <div class="bg-green-50 border-l-4 border-green-400 p-6 mb-6">
+                <h4 class="font-semibold text-green-800 mb-3">Receiving Feedback:</h4>
+                <ul class="list-disc pl-6 text-green-700">
+                    <li>Read all comments before responding</li>
+                    <li>Ask questions if something isn't clear</li>
+                    <li>Thank reviewers for their time and insights</li>
+                    <li>Implement suggestions thoughtfully</li>
+                    <li>Don't take feedback personally</li>
+                </ul>
+            </div>
+
+            <h2 class="text-2xl font-bold text-gray-900 mt-12 mb-6">Looking Back</h2>
+            <p class="mb-6">
+                That first code review was intimidating, but it marked a turning point in my development as a programmer. I started thinking more critically about my code before submitting it, considering edge cases, and writing more maintainable solutions.
+            </p>
+
+            <p class="mb-6">
+                Now, a few months later, I actually look forward to code reviews. They've become collaborative discussions about the best way to solve problems, and I've even started reviewing other people's code (with guidance from senior developers).
+            </p>
+
+            <div class="bg-yellow-50 border-l-4 border-yellow-400 p-6 mb-6">
+                <h4 class="font-semibold text-yellow-800 mb-2">📝 Note to Future Self</h4>
+                <p class="text-yellow-700">
+                    Every piece of feedback that initially stung was actually a gift. Those suggestions made you a better developer and helped you write code that real people depend on. Embrace the feedback!
+                </p>
+            </div>
+
+            <p class="text-lg font-medium text-gray-700 mt-12">
+                Code reviews went from being my biggest fear to one of my favorite parts of the development process. They're not just about catching bugs - they're about building better software together.
+            </p>
+        </div>
+
+        <!-- Navigation to other posts -->
+        <div class="border-t border-gray-200 pt-12 mt-12">
+            <div class="grid md:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Previous Post</h3>
+                    <a href="git-collaboration.html" class="text-primary hover:text-secondary font-semibold">
+                        ← Learning Git and Version Control in a Team Environment
+                    </a>
+                </div>
+                <div class="text-right">
+                    <h3 class="text-lg font-semibold mb-4">Next Post</h3>
+                    <p class="text-gray-500">More posts coming soon!</p>
+                </div>
+            </div>
+        </div>
+    </article>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 mt-16">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <p>&copy; 2025 OJT Journey Blog. All rights reserved.</p>
+            <p class="text-gray-400 mt-2">Documenting my Computer Science OJT Experience</p>
+        </div>
+    </footer>
+
+    <script src="../assets/js/main.js"></script>
+</body>
+</html>

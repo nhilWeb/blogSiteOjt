@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>First Week of OJT: Setting Up My Development Environment - OJT Journey</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#1E40AF',
+                        accent: '#F59E0B'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 text-gray-900">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center">
+                    <a href="../index.html" class="text-2xl font-bold text-primary">OJT Journey</a>
+                </div>
+                <div class="hidden md:flex space-x-6">
+                    <a href="../index.html#home" class="text-gray-700 hover:text-primary transition duration-300">Home</a>
+                    <a href="../index.html#blog" class="text-gray-700 hover:text-primary transition duration-300">Blog Posts</a>
+                    <a href="../index.html#about" class="text-gray-700 hover:text-primary transition duration-300">About</a>
+                    <a href="../index.html#contact" class="text-gray-700 hover:text-primary transition duration-300">Contact</a>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-700 hover:text-primary">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Blog Post Content -->
+    <article class="max-w-4xl mx-auto px-4 py-12">
+        <!-- Back Button -->
+        <div class="mb-8">
+            <a href="../index.html#blog" class="inline-flex items-center text-primary hover:text-secondary font-semibold">
+                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                </svg>
+                Back to Blog
+            </a>
+        </div>
+
+        <!-- Post Header -->
+        <header class="mb-12">
+            <div class="flex items-center gap-4 mb-6">
+                <span class="px-3 py-1 text-sm font-semibold rounded-full bg-green-100 text-green-800">Getting Started</span>
+                <span class="text-gray-500">5 min read</span>
+            </div>
+            
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+                First Week of OJT: Setting Up My Development Environment
+            </h1>
+            
+            <div class="flex items-center justify-between text-gray-500 border-b border-gray-200 pb-6">
+                <div>
+                    <p class="text-lg">Published on January 15, 2025</p>
+                </div>
+                <div class="flex gap-2">
+                    <span class="px-2 py-1 text-sm bg-gray-100 text-gray-600 rounded">#setup</span>
+                    <span class="px-2 py-1 text-sm bg-gray-100 text-gray-600 rounded">#environment</span>
+                    <span class="px-2 py-1 text-sm bg-gray-100 text-gray-600 rounded">#first-week</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Post Content -->
+        <div class="prose prose-lg max-w-none">
+            <p class="text-xl text-gray-600 mb-8 font-medium">
+                Starting my OJT journey was both exciting and nerve-wracking. The first week was all about getting familiar with the company's development environment, tools, and processes. Here's how it went down.
+            </p>
+
+            <h2 class="text-2xl font-bold text-gray-900 mt-12 mb-6">Day 1: Welcome and Orientation</h2>
+            <p class="mb-6">
+                My first day started with a warm welcome from the HR team and my assigned mentor. After the usual paperwork and company orientation, I was introduced to my team - a group of experienced developers working on web applications using modern technologies.
+            </p>
+            
+            <p class="mb-6">
+                The company uses a modern tech stack including:
+            </p>
+            <ul class="list-disc pl-6 mb-6">
+                <li>Frontend: React.js with TypeScript</li>
+                <li>Backend: Node.js with Express</li>
+                <li>Database: PostgreSQL</li>
+                <li>Version Control: Git with GitLab</li>
+                <li>Project Management: Jira</li>
+                <li>Communication: Slack</li>
+            </ul>
+
+            <h2 class="text-2xl font-bold text-gray-900 mt-12 mb-6">Setting Up My Development Environment</h2>
+            <p class="mb-6">
+                The next few days were dedicated to setting up my development environment. This was more complex than I initially thought, as the company has specific configurations and tools that everyone needs to use.
+            </p>
+
+            <h3 class="text-xl font-semibold text-gray-900 mt-8 mb-4">Essential Tools I Installed:</h3>
+            
+            <div class="bg-gray-100 rounded-lg p-6 mb-6">
+                <h4 class="font-semibold mb-3">Code Editor & Extensions</h4>
+                <ul class="list-disc pl-6">
+                    <li>Visual Studio Code with company-recommended extensions</li>
+                    <li>ESLint and Prettier for code formatting</li>
+                    <li>GitLens for enhanced Git integration</li>
+                    <li>Thunder Client for API testing</li>
+                </ul>
+            </div>
+
+            <div class="bg-gray-100 rounded-lg p-6 mb-6">
+                <h4 class="font-semibold mb-3">Development Environment</h4>
+                <ul class="list-disc pl-6">
+                    <li>Node.js (Latest LTS version)</li>
+                    <li>npm and yarn package managers</li>
+                    <li>Docker for containerization</li>
+                    <li>PostgreSQL database</li>
+                </ul>
+            </div>
+
+            <h2 class="text-2xl font-bold text-gray-900 mt-12 mb-6">Learning the Company Workflow</h2>
+            <p class="mb-6">
+                Understanding how the team works was crucial. They follow Agile methodology with 2-week sprints. Each morning starts with a standup meeting where everyone shares what they worked on yesterday, what they plan to work on today, and any blockers they're facing.
+            </p>
+
+            <div class="bg-blue-50 border-l-4 border-blue-400 p-6 mb-6">
+                <h4 class="font-semibold text-blue-800 mb-2">💡 Key Takeaway</h4>
+                <p class="text-blue-700">
+                    Don't be afraid to ask questions during setup. The team was incredibly helpful and patient with all my beginner questions. Everyone remembers being in the same position.
+                </p>
+            </div>
+
+            <h2 class="text-2xl font-bold text-gray-900 mt-12 mb-6">First Coding Task</h2>
+            <p class="mb-6">
+                By Thursday, I was ready for my first real task - fixing a small UI bug in the company's admin dashboard. It was a simple styling issue, but it taught me about:
+            </p>
+            <ul class="list-disc pl-6 mb-6">
+                <li>The codebase structure and naming conventions</li>
+                <li>How to create a feature branch</li>
+                <li>The code review process</li>
+                <li>How to write proper commit messages</li>
+            </ul>
+
+            <div class="code-block mb-6">
+                <pre><code>// My first commit message:
+git commit -m "Fix: Correct alignment issue in admin dashboard sidebar
+
+- Updated CSS flexbox properties for sidebar navigation
+- Ensured consistent spacing across different screen sizes
+- Tested on Chrome, Firefox, and Safari
+
+Fixes: #PROJ-123"</code></pre>
+            </div>
+
+            <h2 class="text-2xl font-bold text-gray-900 mt-12 mb-6">Challenges Faced</h2>
+            <p class="mb-6">
+                The first week wasn't without its challenges:
+            </p>
+            <ul class="list-disc pl-6 mb-6">
+                <li><strong>Information Overload:</strong> So many new tools, processes, and people to remember</li>
+                <li><strong>Imposter Syndrome:</strong> Feeling like I didn't belong among such experienced developers</li>
+                <li><strong>Technical Setup:</strong> Some configurations took longer than expected</li>
+                <li><strong>Company Culture:</strong> Adapting to the professional environment</li>
+            </ul>
+
+            <h2 class="text-2xl font-bold text-gray-900 mt-12 mb-6">What I Learned</h2>
+            <p class="mb-6">
+                This first week taught me several valuable lessons:
+            </p>
+            
+            <div class="bg-green-50 border-l-4 border-green-400 p-6 mb-6">
+                <h4 class="font-semibold text-green-800 mb-3">Key Learnings:</h4>
+                <ul class="list-disc pl-6 text-green-700">
+                    <li>Professional development environments are more complex than academic projects</li>
+                    <li>Good documentation is crucial for team productivity</li>
+                    <li>Code quality matters more than speed when you're learning</li>
+                    <li>Communication is as important as coding skills</li>
+                    <li>It's okay to feel overwhelmed - everyone does at first</li>
+                </ul>
+            </div>
+
+            <h2 class="text-2xl font-bold text-gray-900 mt-12 mb-6">Looking Forward</h2>
+            <p class="mb-6">
+                As I wrap up my first week, I'm excited about what's to come. My mentor has outlined a learning path that will gradually increase in complexity, and I'm scheduled to attend several knowledge-sharing sessions with different teams.
+            </p>
+            
+            <p class="mb-6">
+                Next week, I'll be diving deeper into the codebase and working on my first feature implementation. I'll also be attending my first sprint planning meeting where I'll get to see how the team estimates and plans their work.
+            </p>
+
+            <div class="bg-yellow-50 border-l-4 border-yellow-400 p-6 mb-6">
+                <h4 class="font-semibold text-yellow-800 mb-2">📝 Note to Future Self</h4>
+                <p class="text-yellow-700">
+                    Remember this feeling of excitement and nervousness. Every expert was once a beginner. Keep asking questions, stay curious, and don't be afraid to make mistakes - they're the best way to learn.
+                </p>
+            </div>
+
+            <p class="text-lg font-medium text-gray-700 mt-12">
+                The journey has just begun, and I'm ready for whatever challenges and learning opportunities come next!
+            </p>
+        </div>
+
+        <!-- Navigation to other posts -->
+        <div class="border-t border-gray-200 pt-12 mt-12">
+            <div class="grid md:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Previous Post</h3>
+                    <p class="text-gray-500">This is the first post in the series!</p>
+                </div>
+                <div class="text-right">
+                    <h3 class="text-lg font-semibold mb-4">Next Post</h3>
+                    <a href="git-collaboration.html" class="text-primary hover:text-secondary font-semibold">
+                        Learning Git and Version Control in a Team Environment →
+                    </a>
+                </div>
+            </div>
+        </div>
+    </article>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 mt-16">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <p>&copy; 2025 OJT Journey Blog. All rights reserved.</p>
+            <p class="text-gray-400 mt-2">Documenting my Computer Science OJT Experience</p>
+        </div>
+    </footer>
+
+    <script src="../assets/js/main.js"></script>
+</body>
+</html>
